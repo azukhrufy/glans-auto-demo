@@ -22,6 +22,10 @@ export const SITE = {
     // ("pergantian nomor admin Glans Auto") + listing Google Maps.
     nomor: '6285285822003',
     tampil: '0852-8582-2003',
+    // ⚠️ Poster promosi memuat nomor lain: 0813-8838-6157.
+    // Keduanya perlu dikonfirmasi mana yang aktif.
+    alternatif: '0813-8838-6157',
+    alternatifStatus: 'perlu konfirmasi',
   },
 
   instagram: {
@@ -117,63 +121,129 @@ export const LAYANAN = [
 ];
 
 /**
- * PAKET — nama paket ditemukan di postingan Instagram resmi.
- * ⚠️ HARGA TIDAK DITEMUKAN di sumber mana pun.
- * Angka di bawah adalah PLACEHOLDER DEMO dan harus diganti
- * sebelum website dipublikasikan.
+ * PAKET & HARGA RESMI
+ * ===================
+ * Sumber: poster "GLOSS SHINE — BEST DEALS PROMO" milik Glans Auto Bandung.
+ * Harga ASLI, bukan placeholder.
+ *
+ * CATATAN: poster tidak memuat harga untuk Nano Ceramic Coating.
+ * Paket coating tetap ditandai 'placeholder'.
  */
 export const PAKET = [
+  // ---- Gloss Shine Promo (mobil) ----
   {
-    id: 'steam-wash-basic',
-    layanan: 'Steam Wash',
-    nama: 'Steam Wash Mobil',
-    harga: 'Rp—',
-    hargaDemo: 'Hubungi kami',
-    durasi: null,
-    status: 'placeholder',
-    deskripsi: 'Pembersihan kendaraan dengan metode steam wash.',
-    isi: ['Steam wash bodi', 'Pembersihan kabin dasar'],
+    id: 'fogging',
+    layanan: 'Steam Wash & Detailing',
+    nama: 'Fogging',
+    harga: 65000,
+    hargaTampil: 'Rp65.000',
+    status: 'terverifikasi',
+    unggulan: false,
+    deskripsi: 'Paket perawatan lengkap dengan fogging interior.',
+    isi: ['Steam Wash Car', 'Fogging Interior', 'Interior Cleaning', 'Tire Gel'],
   },
   {
-    id: 'detailing-polishing',
+    id: 'wax-car',
     layanan: 'Car Detailing',
-    nama: 'Polishing Full Body',
-    harga: 'Rp—',
-    hargaDemo: 'Hubungi kami',
-    durasi: null,
-    status: 'placeholder',
-    deskripsi: 'Proses polishing menyeluruh pada bodi kendaraan.',
-    isi: ['Polishing full body', 'Pembersihan menyeluruh'],
+    nama: 'Wax Car',
+    harga: 75000,
+    hargaTampil: 'Rp75.000',
+    status: 'terverifikasi',
+    unggulan: false,
+    deskripsi: 'Perawatan bodi dengan wax full body.',
+    isi: ['Steam Wash Car', 'Interior Cleaning', 'Wax Full Body', 'Tire Gel'],
   },
   {
-    id: 'detailing-interior',
-    layanan: 'Car Detailing',
-    nama: 'Interior Detailing',
-    harga: 'Rp—',
-    hargaDemo: 'Hubungi kami',
-    durasi: null,
-    status: 'placeholder',
-    deskripsi: 'Perawatan detail bagian interior kendaraan.',
-    isi: ['Deep clean interior', 'Perawatan permukaan interior'],
+    id: 'steam-wax-fogging',
+    layanan: 'Steam Wash & Detailing',
+    nama: 'Steam Wash + Wax + Fogging',
+    harga: 100000,
+    hargaTampil: 'Rp100.000',
+    status: 'terverifikasi',
+    unggulan: false,
+    deskripsi: 'Kombinasi steam wash, wax, dan fogging dalam satu paket.',
+    isi: ['Steam Wash', 'Wax', 'Fogging'],
   },
+  {
+    id: 'steam-wax-sealant',
+    layanan: 'Steam Wash & Detailing',
+    nama: 'Steam Wash + Wax & Front Glass Sealant',
+    harga: 100000,
+    hargaTampil: 'Rp100.000',
+    status: 'terverifikasi',
+    unggulan: false,
+    deskripsi: 'Steam wash dan wax dengan perlindungan kaca depan.',
+    isi: ['Steam Wash', 'Wax', 'Front Glass Sealant'],
+  },
+  {
+    id: 'combomax',
+    layanan: 'Steam Wash & Detailing',
+    nama: 'Combomax',
+    harga: 150000,
+    hargaTampil: 'Rp150.000',
+    status: 'terverifikasi',
+    unggulan: true,
+    deskripsi: 'Paket terlengkap untuk perawatan menyeluruh kendaraan.',
+    isi: [
+      'Steam Wash Car', 'Fogging Interior', 'Interior Cleaning',
+      'Tire Gel', 'Front Glass Sealant', 'Sealant Full Body',
+    ],
+  },
+];
+
+/** Paket motor — MOTOWASH PROMO PACKAGE (harga resmi). */
+export const PAKET_MOTOR = [
+  { nama: 'Cuci + Helm', hargaTampil: 'Rp50.000' },
+  { nama: 'Cuci + Wax + Helm (R)', hargaTampil: 'Rp70.000' },
+  { nama: 'Cuci + Doff + Helm (R)', hargaTampil: 'Rp70.000' },
+  { nama: 'Cuci + Wax + Helm (E)', hargaTampil: 'Rp85.000' },
+  { nama: 'Cuci + Doff + Helm (E)', hargaTampil: 'Rp85.000' },
+  { nama: 'Cuci + Oil Spot Remover', hargaTampil: 'Rp105.000' },
+];
+
+/** Perawatan helm & riding equipment (harga resmi). */
+export const PERAWATAN_HELM = [
+  { nama: 'Helmet Laundry Reg', hargaTampil: 'Rp40.000' },
+  { nama: 'Helmet Laundry 24H', hargaTampil: 'Rp60.000' },
+  { nama: 'Helmet Laundry SH', hargaTampil: 'Rp80.000' },
+  { nama: 'Riding Bag', hargaTampil: 'Rp60.000' },
+  { nama: 'Riding Shoes', hargaTampil: 'Rp50.000' },
+  { nama: 'Riding Boots', hargaTampil: 'Rp60.000' },
+];
+
+/**
+ * Produk perawatan VIRGONIX AUTO CLEAN (harga resmi per unit).
+ */
+export const PRODUK = [
+  { nama: 'Lemoneone Shampoo 1L', hargaTampil: 'Rp15.000' },
+  { nama: 'Bish Tire Gel 250ml', hargaTampil: 'Rp35.000' },
+  { nama: 'Interior Detailing 250ml', hargaTampil: 'Rp60.000' },
+  { nama: 'Waterspot Remover 250ml', hargaTampil: 'Rp23.000' },
+  { nama: 'Rust Remover 250ml', hargaTampil: 'Rp50.000' },
+  { nama: 'Engine Oil Degreaser 250ml', hargaTampil: 'Rp50.000' },
+  { nama: 'Wax Formula 250ml', hargaTampil: 'Rp80.000' },
+  { nama: 'Doff Matte Formula 250ml', hargaTampil: 'Rp90.000' },
+  { nama: 'Tar Remover 500ml', hargaTampil: 'Rp80.000' },
+  { nama: 'Waterless Wash & Wax 1L', hargaTampil: 'Rp100.000' },
+];
+
+/**
+ * ⚠️ NANO CERAMIC COATING — harga TIDAK tercantum di poster promosi.
+ * Nama paket ditemukan di Instagram resmi, harga masih perlu dikonfirmasi.
+ */
+export const PAKET_COATING = [
   {
     id: 'coating-2-layer',
-    layanan: 'Nano Ceramic Coating',
     nama: 'Nano Ceramic Coating — 2 Layer',
-    harga: 'Rp—',
-    hargaDemo: 'Hubungi kami',
-    durasi: null,
+    hargaTampil: 'Hubungi kami',
     status: 'placeholder',
     deskripsi: 'Paket nano ceramic coating 2 lapis.',
     isi: ['Nano ceramic coating 2 layer', 'Dapat dikombinasikan dengan interior detailing'],
   },
   {
     id: 'coating-4-layer',
-    layanan: 'Nano Ceramic Coating',
     nama: 'Platinum Quartz — 4 Layer',
-    harga: 'Rp—',
-    hargaDemo: 'Hubungi kami',
-    durasi: null,
+    hargaTampil: 'Hubungi kami',
     status: 'placeholder',
     deskripsi: 'Paket platinum quartz nano ceramic coating 4 lapis.',
     isi: ['Nano ceramic coating 4 layer', 'Paket perlindungan menyeluruh'],
@@ -181,6 +251,6 @@ export const PAKET = [
 ];
 
 export const KETERANGAN_HARGA =
-  'Harga paket BELUM tersedia dari sumber resmi. Angka yang tampil adalah '
-  + 'placeholder untuk keperluan demo dan akan diganti setelah mendapat '
-  + 'daftar harga resmi dari Glans Auto Bandung.';
+  'Harga pada bagian Gloss Shine, Motowash, Helm, dan Produk adalah harga resmi '
+  + 'dari materi promosi Glans Auto Bandung. Untuk Nano Ceramic Coating, harga '
+  + 'belum tercantum dan akan dikonfirmasi oleh tim kami.';

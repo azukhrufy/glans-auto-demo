@@ -3,7 +3,7 @@ import {
 } from '@chakra-ui/react';
 import { FaCheck, FaWhatsapp, FaArrowRight } from 'react-icons/fa';
 import { SectionHead, StatusPill } from '@/components/common/primitives';
-import { PAKET, KETERANGAN_HARGA, SITE } from '@/data/site';
+import { PAKET, PAKET_MOTOR, PERAWATAN_HELM, KETERANGAN_HARGA, SITE } from '@/data/site';
 import { waLink } from '@/lib/format';
 
 export default function Packages({ onPilih }) {
@@ -31,10 +31,17 @@ export default function Packages({ onPilih }) {
               transition="all .24s ease"
               _hover={{ borderColor: 'accentDim', transform: 'translateY(-4px)' }}
             >
-              <Text fontSize="2xs" fontWeight={700} letterSpacing="0.18em"
-                textTransform="uppercase" color="accentDim">
-                {p.layanan}
-              </Text>
+              <Flex justify="space-between" align="center" gap={3}>
+                <Text fontSize="2xs" fontWeight={700} letterSpacing="0.18em"
+                  textTransform="uppercase" color="accentDim">
+                  {p.layanan}
+                </Text>
+                {p.unggulan && (
+                  <Badge bg="rgba(217,43,43,0.18)" color="#FF6B6B" fontSize="3xs" px={2.5} py={1}>
+                    Paling Lengkap
+                  </Badge>
+                )}
+              </Flex>
               <Heading as="h3" fontSize="lg" fontWeight={700}
                 letterSpacing="-0.025em" color="white" mt={3}>
                 {p.nama}
@@ -43,13 +50,15 @@ export default function Packages({ onPilih }) {
 
               <Box mt={6} pt={6} borderTop="1px solid" borderColor="line">
                 <Flex align="baseline" gap={3}>
-                  <Text fontSize="2rem" fontWeight={800} color="white" letterSpacing="-0.03em">
-                    {p.hargaDemo}
+                  <Text fontSize="2.15rem" fontWeight={800} color="white" letterSpacing="-0.035em">
+                    {p.hargaTampil}
                   </Text>
-                  <StatusPill status="placeholder" />
+                  <StatusPill status={p.status} />
                 </Flex>
                 <Text fontSize="2xs" color="mute" mt={2} lineHeight="1.6">
-                  Harga resmi belum tersedia — akan dikonfirmasi tim kami.
+                  {p.status === 'terverifikasi'
+                    ? 'Harga resmi dari materi promosi Glans Auto.'
+                    : 'Harga belum tercantum — akan dikonfirmasi tim kami.'}
                 </Text>
               </Box>
 
@@ -72,6 +81,61 @@ export default function Packages({ onPilih }) {
             </Box>
           ))}
         </SimpleGrid>
+
+
+        {/* ---- Layanan motor, helm, & riding equipment (harga resmi) ---- */}
+        <Box mt={16}>
+          <SimpleGrid columns={{ base: 1, md: 2 }} spacing={6}>
+            <Box bg="ink" border="1px solid" borderColor="line" borderRadius="lg" p={8}>
+              <Text fontSize="2xs" fontWeight={700} letterSpacing="0.18em"
+                textTransform="uppercase" color="accentDim">Motowash Promo</Text>
+              <Heading as="h3" fontSize="xl" fontWeight={700} color="white"
+                letterSpacing="-0.025em" mt={3}>Paket Motor & Helm</Heading>
+              <Text fontSize="sm" color="gray" mt={2} lineHeight="1.7">
+                Termasuk layanan cuci motor dengan pilihan tambahan.
+              </Text>
+              <Box mt={6}>
+                {PAKET_MOTOR.map((m) => (
+                  <Flex key={m.nama} justify="space-between" align="baseline" py={3}
+                    borderBottom="1px solid" borderColor="lineSoft" gap={4}>
+                    <Text fontSize="sm" color="silver">{m.nama}</Text>
+                    <Text fontSize="sm" fontWeight={700} color="white" whiteSpace="nowrap">
+                      {m.hargaTampil}
+                    </Text>
+                  </Flex>
+                ))}
+              </Box>
+            </Box>
+
+            <Box bg="ink" border="1px solid" borderColor="line" borderRadius="lg" p={8}>
+              <Text fontSize="2xs" fontWeight={700} letterSpacing="0.18em"
+                textTransform="uppercase" color="accentDim">Riding Care</Text>
+              <Heading as="h3" fontSize="xl" fontWeight={700} color="white"
+                letterSpacing="-0.025em" mt={3}>Perawatan Helm & Perlengkapan</Heading>
+              <Text fontSize="sm" color="gray" mt={2} lineHeight="1.7">
+                Laundry helm hingga perawatan riding gear Anda.
+              </Text>
+              <Box mt={6}>
+                {PERAWATAN_HELM.map((m) => (
+                  <Flex key={m.nama} justify="space-between" align="baseline" py={3}
+                    borderBottom="1px solid" borderColor="lineSoft" gap={4}>
+                    <Text fontSize="sm" color="silver">{m.nama}</Text>
+                    <Text fontSize="sm" fontWeight={700} color="white" whiteSpace="nowrap">
+                      {m.hargaTampil}
+                    </Text>
+                  </Flex>
+                ))}
+              </Box>
+            </Box>
+          </SimpleGrid>
+
+          <Flex align="center" gap={2.5} mt={6}>
+            <Box w="4px" h="4px" borderRadius="full" bg="success" />
+            <Text fontSize="2xs" color="gray">
+              Seluruh harga pada bagian ini adalah harga resmi dari materi promosi Glans Auto Bandung.
+            </Text>
+          </Flex>
+        </Box>
 
         <Box mt={10} border="1px solid" borderColor="line" borderRadius="lg" p={7} bg="ink">
           <Flex gap={3} align="flex-start" direction={{ base: 'column', md: 'row' }}>

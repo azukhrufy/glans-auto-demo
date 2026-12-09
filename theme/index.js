@@ -36,6 +36,12 @@ const colors = {
   accentBright: '#E8ECF1',
   accentDim: '#8E97A3',
 
+  // --- aksen brand dari LOGO ASLI (merah petir) ---
+  // Diekstrak dari logo Glans Auto: merah #E01414 dan emas/coklat.
+  red: '#D92B2B',
+  redDark: '#A61F1F',
+  amber: '#C8862B',
+
   // --- kontras untuk aksi ---
   action: '#E8ECF1',     // tombol utama (terang di atas gelap)
   actionHover: '#FFFFFF',

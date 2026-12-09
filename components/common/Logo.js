@@ -1,37 +1,42 @@
-import { Flex, Text, Box } from '@chakra-ui/react';
+import { Image, Box, Flex, Text } from '@chakra-ui/react';
 
 /**
- * Wordmark GLANS AUTO.
- * ⚠️ PLACEHOLDER — logo asli Glans Auto belum dapat diunduh
- * (Instagram membatasi akses). Ganti dengan file logo asli
- * saat tersedia: letakkan di public/images/logo.png lalu
- * tampilkan dengan <Image src="/images/logo.png" />.
+ * Logo asli Glans Auto Bandung.
+ * Sumber: foto profil Instagram resmi @glansautobandung.
+ * File tersimpan lokal di public/images/logo-glans.jpg (150x150, latar hitam).
+ *
+ * Logo memiliki latar hitam solid, sehingga paling baik ditampilkan
+ * di atas latar gelap — yang memang menjadi karakter website ini.
  */
 export default function Logo({ size = 'md' }) {
-  const ukuran = { sm: { h: '28px', f: '15px' }, md: { h: '34px', f: '19px' }, lg: { h: '44px', f: '25px' } };
-  const u = ukuran[size] || ukuran.md;
+  const ukuran = { sm: 32, md: 40, lg: 52 };
+  const h = ukuran[size] || ukuran.md;
+
   return (
-    <Flex align="center" gap={2.5}>
-      <Box
-        h={u.h} w={u.h} borderRadius="sm"
-        border="1.5px solid" borderColor="accent"
-        display="flex" alignItems="center" justifyContent="center"
-      >
-        <Text fontSize={u.f} fontWeight={800} color="white" letterSpacing="-0.05em" lineHeight="1">
-          G
-        </Text>
-      </Box>
-      <Box>
-        <Text
-          fontSize={u.f} fontWeight={800} color="white"
-          letterSpacing="0.12em" lineHeight="1"
-        >
-          GLANS AUTO
-        </Text>
-        <Text fontSize="3xs" color="accentDim" letterSpacing="0.24em" mt={1}>
-          BANDUNG
-        </Text>
-      </Box>
+    <Flex align="center" gap={3}>
+      <Image
+        src="/images/logo-glans.jpg"
+        alt="Logo Glans Auto Bandung — mobil & car service, body repair & jasa cat"
+        h={`${h}px`}
+        w={`${h}px`}
+        borderRadius="sm"
+        objectFit="cover"
+        loading="eager"
+        decoding="async"
+      />
+      {size !== 'sm' && (
+        <Box display={{ base: 'none', sm: 'block' }}>
+          <Text
+            fontSize={size === 'lg' ? '17px' : '15px'}
+            fontWeight={800} color="white" letterSpacing="0.14em" lineHeight="1"
+          >
+            GLANS AUTO
+          </Text>
+          <Text fontSize="3xs" color="accentDim" letterSpacing="0.26em" mt={1}>
+            BANDUNG
+          </Text>
+        </Box>
+      )}
     </Flex>
   );
 }

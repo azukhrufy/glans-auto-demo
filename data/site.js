@@ -228,29 +228,113 @@ export const PRODUK = [
 ];
 
 /**
- * ⚠️ NANO CERAMIC COATING — harga TIDAK tercantum di poster promosi.
- * Nama paket ditemukan di Instagram resmi, harga masih perlu dikonfirmasi.
+ * HARGA RESMI — poster "SHINE & CLEAN (SIMPLE PRICING, BEAUTIFUL SHINE)"
+ * =====================================================================
+ * Berlaku mulai 10 Juli 2026.
+ * Kelas ukuran berbeda per tingkat paket:
+ *   - Polishing & Silver : Small/Medium dan Large/XL
+ *   - Gold & Platinum    : Small, Medium, Sport(Large), Large/XL(Extra Large)
+ */
+
+/** BIKE & CAR POLISHING FULL BODY (harga resmi). */
+export const PAKET_POLISHING = {
+  judul: 'Bike & Car Polishing Full Body',
+  garansi: null,
+  isi: [
+    'Steam Car / Bike Wash', 'Interior Cleaning (Car)', 'Tar Remover',
+    'Polishing Full Body 2 Step', 'Premium Tire Gel',
+  ],
+  harga: [
+    { ukuran: 'Small & Medium Bike', hargaTampil: 'Rp350.000' },
+    { ukuran: 'Large & XL Bike', hargaTampil: 'Rp450.000' },
+    { ukuran: 'Small & Medium Car', hargaTampil: 'Rp550.000' },
+    { ukuran: 'Large & XL Car', hargaTampil: 'Rp650.000' },
+  ],
+};
+
+/**
+ * ⚠️ NANO CERAMIC COATING — HARGA RESMI dari poster Shine & Clean.
+ * Garansi kini TERSEDIA dan tercantum di setiap paket.
  */
 export const PAKET_COATING = [
   {
-    id: 'coating-2-layer',
-    nama: 'Nano Ceramic Coating — 2 Layer',
-    hargaTampil: 'Hubungi kami',
-    status: 'placeholder',
-    deskripsi: 'Paket nano ceramic coating 2 lapis.',
-    isi: ['Nano ceramic coating 2 layer', 'Dapat dikombinasikan dengan interior detailing'],
+    id: 'silver',
+    nama: 'Silver Package Coating',
+    lapisan: 'Nano Ceramic Coating 4 Layers',
+    garansi: 'Garansi 1 tahun',
+    garansiTahun: 1,
+    status: 'terverifikasi',
+    unggulan: false,
+    deskripsi: 'Nano ceramic coating 4 lapis dengan ceramic wash dan garansi 1 tahun.',
+    isi: [
+      'Steam Car / Bike Wash', 'Interior Cleaning (Car)', 'Tar Remover',
+      'Polishing Full Body All Step', 'Wiping', 'Glass Coating (Exterior)',
+      'Nano Ceramic Coating 4 Layer', 'Water Spot Remover (Front Glass)',
+      'Premium Tire Gel',
+    ],
+    harga: [
+      { ukuran: 'Small & Medium Bike', hargaTampil: 'Rp500.000' },
+      { ukuran: 'Large & XL Bike', hargaTampil: 'Rp650.000' },
+      { ukuran: 'Small & Medium Car', hargaTampil: 'Rp899.000' },
+      { ukuran: 'Large & XL Car', hargaTampil: 'Rp999.000' },
+    ],
   },
   {
-    id: 'coating-4-layer',
-    nama: 'Platinum Quartz — 4 Layer',
-    hargaTampil: 'Hubungi kami',
-    status: 'placeholder',
-    deskripsi: 'Paket platinum quartz nano ceramic coating 4 lapis.',
-    isi: ['Nano ceramic coating 4 layer', 'Paket perlindungan menyeluruh'],
+    id: 'gold',
+    nama: 'Gold Package Coating',
+    lapisan: 'Nano Ceramic Coating 5 Layers',
+    garansi: 'Garansi 1 tahun',
+    garansiTahun: 1,
+    status: 'terverifikasi',
+    unggulan: false,
+    deskripsi: 'Nano ceramic coating 5 lapis dengan free maintenance 1 kali.',
+    isi: [
+      'Steam Car / Bike Wash', 'Interior Cleaning (Car)', 'Tar Remover',
+      'Polishing Full Body All Step', 'Wiping', 'Glass Coating (Exterior)',
+      'Nano Ceramic Coating 5 Layers', 'Water Spot Remover (Front Glass)',
+      'Premium Tire Gel', 'Free Maintenance 1x',
+    ],
+    harga: [
+      { ukuran: 'Small Bike', hargaTampil: 'Rp650.000' },
+      { ukuran: 'Medium Bike', hargaTampil: 'Rp750.000' },
+      { ukuran: 'Sport Bike', hargaTampil: 'Rp850.000' },
+      { ukuran: 'Large / Big Bike', hargaTampil: 'Rp950.000' },
+      { ukuran: 'Small Car', hargaTampil: 'Rp1.499.000' },
+      { ukuran: 'Medium Car', hargaTampil: 'Rp1.599.000' },
+      { ukuran: 'Large Car', hargaTampil: 'Rp1.699.000' },
+      { ukuran: 'Extra Large Car', hargaTampil: 'Rp1.799.000' },
+    ],
+  },
+  {
+    id: 'platinum-quartz',
+    nama: 'Platinum Quartz Shine Coating',
+    lapisan: 'Nano Ceramic Coating Quartz 4 Layers',
+    garansi: 'Garansi 3 tahun',
+    garansiTahun: 3,
+    status: 'terverifikasi',
+    unggulan: true,
+    deskripsi: 'Nano ceramic coating quartz 4 lapis dengan garansi 3 tahun dan free maintenance 1 kali.',
+    isi: [
+      'Steam Car / Bike Wash', 'Interior Cleaning (Car)', 'Tar Remover',
+      'Polishing Full Body All Step', 'Wiping', 'Glass Coating (Exterior)',
+      'Nano Ceramic Coating Quartz 4 Layer', 'Water Spot Remover (Front Glass)',
+      'Premium Tire Gel', 'Free Maintenance 1x',
+    ],
+    harga: [
+      { ukuran: 'Small Bike', hargaTampil: 'Rp999.000' },
+      { ukuran: 'Medium Bike', hargaTampil: 'Rp1.099.000' },
+      { ukuran: 'Sport Bike', hargaTampil: 'Rp1.199.000' },
+      { ukuran: 'Large / Big Bike', hargaTampil: 'Rp1.299.000' },
+      { ukuran: 'Small Car', hargaTampil: 'Rp2.399.000' },
+      { ukuran: 'Medium Car', hargaTampil: 'Rp2.499.000' },
+      { ukuran: 'Large Car', hargaTampil: 'Rp2.599.000' },
+      { ukuran: 'Extra Large Car', hargaTampil: 'Rp2.799.000' },
+    ],
   },
 ];
 
+/** Info harga resmi — berlaku mulai 10 Juli 2026. */
 export const KETERANGAN_HARGA =
-  'Harga pada bagian Gloss Shine, Motowash, Helm, dan Produk adalah harga resmi '
-  + 'dari materi promosi Glans Auto Bandung. Untuk Nano Ceramic Coating, harga '
-  + 'belum tercantum dan akan dikonfirmasi oleh tim kami.';
+  'Seluruh harga pada halaman ini adalah harga resmi dari materi promosi Glans Auto '
+  + 'Bandung (poster Gloss Shine dan Shine & Clean). Paket coating berlaku mulai '
+  + '10 Juli 2026, dengan kelengkapan dan garansi sesuai masing-masing paket.';

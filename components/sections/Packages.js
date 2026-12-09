@@ -1,9 +1,21 @@
 import {
-  Box, Container, SimpleGrid, Heading, Text, Flex, Button, Stack, Icon, Badge,
+  Box,
+  Container,
+  SimpleGrid,
+  Heading,
+  Text,
+  Flex,
+  Button,
+  Stack,
+  Icon,
+  Badge,
 } from '@chakra-ui/react';
-import { FaCheck, FaWhatsapp, FaArrowRight } from 'react-icons/fa';
+import { FaCheck, FaWhatsapp, FaArrowRight, FaShieldAlt } from 'react-icons/fa';
 import { SectionHead, StatusPill } from '@/components/common/primitives';
-import { PAKET, PAKET_MOTOR, PERAWATAN_HELM, KETERANGAN_HARGA, SITE } from '@/data/site';
+import {
+  PAKET, PAKET_MOTOR, PERAWATAN_HELM, PAKET_COATING, PAKET_POLISHING,
+  KETERANGAN_HARGA, SITE,
+} from '@/data/site';
 import { waLink } from '@/lib/format';
 
 export default function Packages({ onPilih }) {
@@ -82,6 +94,80 @@ export default function Packages({ onPilih }) {
           ))}
         </SimpleGrid>
 
+
+        {/* ---- Nano Ceramic Coating & Polishing (harga resmi) ---- */}
+        <Box mt={16}>
+          <Text fontSize="2xs" fontWeight={700} letterSpacing="0.18em"
+            textTransform="uppercase" color="accentDim">Shine &amp; Clean</Text>
+          <Heading as="h3" fontSize="xl" fontWeight={700} color="white"
+            letterSpacing="-0.025em" mt={2} mb={6}>
+            Nano Ceramic Coating &amp; Polishing Full Body
+          </Heading>
+
+          <SimpleGrid columns={{ base: 1, lg: 3 }} spacing={6}>
+            {PAKET_COATING.map((c) => (
+              <Box key={c.id} bg="ink" border="1px solid"
+                borderColor={c.unggulan ? 'accentDim' : 'line'} borderRadius="lg" p={7}
+                display="flex" flexDirection="column"
+                transition="all .24s ease"
+                _hover={{ borderColor: 'accentDim', transform: 'translateY(-4px)' }}>
+                <Flex justify="space-between" align="flex-start" gap={3}>
+                  <Box>
+                    <Text fontSize="2xs" fontWeight={700} letterSpacing="0.16em"
+                      textTransform="uppercase" color="accentDim">{c.lapisan}</Text>
+                    <Heading as="h4" fontSize="lg" fontWeight={700} color="white"
+                      letterSpacing="-0.025em" mt={2.5}>{c.nama}</Heading>
+                  </Box>
+                  {c.unggulan && (
+                    <Badge bg="rgba(217,43,43,0.18)" color="#FF6B6B" fontSize="3xs" px={2.5} py={1} flexShrink={0}>
+                      Rekomendasi
+                    </Badge>
+                  )}
+                </Flex>
+
+                <Flex align="center" gap={2} mt={4}>
+                  <Icon as={FaShieldAlt} color="success" size="13px" />
+                  <Text fontSize="sm" fontWeight={700} color="success">{c.garansi}</Text>
+                </Flex>
+
+                <Box mt={6} flex="1">
+                  {c.harga.map((h) => (
+                    <Flex key={h.ukuran} justify="space-between" align="baseline" py={2}
+                      borderBottom="1px solid" borderColor="lineSoft" gap={3}>
+                      <Text fontSize="sm" color="silver">{h.ukuran}</Text>
+                      <Text fontSize="sm" fontWeight={700} color="white" whiteSpace="nowrap">
+                        {h.hargaTampil}
+                      </Text>
+                    </Flex>
+                  ))}
+                </Box>
+
+                <Button as="a" href="#booking" variant="outline" size="sm" mt={7}
+                  onClick={() => onPilih && onPilih({ nama: c.nama, layanan: 'Nano Ceramic Coating' })}>
+                  Booking Paket Ini
+                </Button>
+              </Box>
+            ))}
+          </SimpleGrid>
+
+          <Box bg="ink" border="1px solid" borderColor="line" borderRadius="lg" p={7} mt={6}>
+            <Text fontSize="2xs" fontWeight={700} letterSpacing="0.18em"
+              textTransform="uppercase" color="accentDim">
+              {PAKET_POLISHING.judul}
+            </Text>
+            <SimpleGrid columns={{ base: 2, md: 4 }} gap={5} mt={5}>
+              {PAKET_POLISHING.harga.map((h) => (
+                <Box key={h.ukuran}>
+                  <Text fontSize="2xs" color="gray">{h.ukuran}</Text>
+                  <Text fontSize="lg" fontWeight={700} color="white" mt={1}>{h.hargaTampil}</Text>
+                </Box>
+              ))}
+            </SimpleGrid>
+            <Text fontSize="2xs" color="mute" mt={5} lineHeight="1.75">
+              Termasuk: {PAKET_POLISHING.isi.join(' · ')}
+            </Text>
+          </Box>
+        </Box>
 
         {/* ---- Layanan motor, helm, & riding equipment (harga resmi) ---- */}
         <Box mt={16}>
